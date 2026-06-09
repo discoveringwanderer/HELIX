@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Helix Parking — Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="phone">
+    <header class="topbar">
+      <button id="backBtn" class="icon back hidden">‹</button>
+      <button id="homeBtn" class="icon home hidden">⌂</button>
+      <div id="screenTitle" class="title"></div>
+      <button class="icon settings">⚙</button>
+    </header>
+
+    <!-- Welcome screen -->
+    <div id="welcome" class="welcome-screen">
+      <h2>Welcome to Helix</h2>
+      <p class="welcome-sub">Find your parking space</p>
+      <button id="findParking" class="welcome-btn">Find Parking Space</button>
+    </div>
+
+    <main class="content">
+      <h1 class="heading">Register your plate</h1>
+      <p class="step">Step 2: Enter vehicle details</p>
+      <div id="toastMessage" class="toast hidden"></div>
+      <!-- Plate entry screen -->
+      <div id="plateScreen" class="screen hidden">
+        <div class="screen-card">
+          <h2>Enter your plate</h2>
+          <p class="small-text">Register the vehicle you want to park.</p>
+          <label class="field">
+            Vehicle Name *
+            <input id="vehicleNameInput" placeholder="2025 MINI Countryman Cooper S" />
+          </label>
+          <label class="field">
+            License plate *
+            <input id="licensePlateInput" placeholder="FKB 6166" />
+          </label>
+          <div class="hint">Enter your vehicle license plate number with whitespaces. Example: "FXS 1234"</div>
+          <button id="savePlateBtn" class="search-btn">Save plate</button>
+          <button id="backToHomeBtn" class="btn muted back-home-btn hidden">Back to home</button>
+        </div>
+      </div>
+
+      <!-- Parking selection screen -->
+      <div id="parkingScreen" class="screen hidden">
+        <div id="vehicleInfo" class="vehicle-info hidden">
+          <div class="vehicle-card">
+            <div class="vehicle-label">Registered Vehicle</div>
+            <div class="vehicle-display">
+              <div class="vehicle-name" id="vehicleNameDisplay"></div>
+              <div class="vehicle-plate" id="vehiclePlateDisplay"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card floor-card">
+          <div class="floor-tabs" id="floorTabs"></div>
+          <div class="floor-plan-wrap">
+            <div id="floorLegend" class="legend"></div>
+            <div id="floorPlan" class="floor-plan"></div>
+          </div>
+        </div>
+
+        <div id="parkingInfo" class="parking-info hidden">
+          <div class="info-card">
+            <div>
+              <div class="info-title">Your parking slot</div>
+              <div id="parkedSlotIndicator" class="info-value">No slot reserved yet</div>
+            </div>
+            <div class="parking-actions">
+              <button id="leaveSlotBtn" class="btn muted hidden">Leave slot</button>
+              <button id="backToHomeParkingBtn" class="btn muted hidden">Back to home</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slot detail popup -->
+      <div id="slotDetail" class="slot-detail" aria-hidden="true">
+        <div class="slot-title" id="slotTitle">PARKING_01</div>
+        <div class="slot-features" id="slotFeatures">electric charger</div>
+        <div class="slot-status" id="slotStatus">Available</div>
+        <div class="detail-actions">
+          <button id="toggleSlotBtn" class="btn primary">Reserve slot</button>
+          <button id="closeSlotDetail" class="btn muted">Close</button>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
